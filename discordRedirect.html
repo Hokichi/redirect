@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redirecting to Discord</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    .card {
+      text-align: center;
+      padding: 24px;
+      border-radius: 12px;
+      background: #1e293b;
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    .hint {
+      margin-top: 10px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+    .btn {
+      margin-top: 16px;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      background: #5865f2;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Redirecting to Discord</h1>
+    <p>Please confirm the popup to continue.</p>
+    <button class="btn" id="openDiscordBtn" type="button">Open Discord</button>
+    <p class="hint">If Discord does not open, click the button again.</p>
+  </div>
+
+  <script>
+    function openDiscord() {
+      const shouldRedirect = window.confirm("Redirect to Discord now?");
+      if (shouldRedirect) {
+        window.location.href = "https://discord.com/app";
+      }
+    }
+
+    document.getElementById("openDiscordBtn").addEventListener("click", openDiscord);
+    window.setTimeout(openDiscord, 400);
+  </script>
+</body>
+</html>
